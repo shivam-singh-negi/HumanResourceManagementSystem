@@ -1,128 +1,174 @@
-# HRMS Lite (Full-Stack)
+# 🏢 HRMS Lite - Human Resource Management System
 
-Lightweight HRMS app to manage **employees** and **daily attendance** (single admin, no auth).
+[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 
-## Tech stack
+---
 
-- **Frontend**: React + TypeScript + Vite + Tailwind
-- **Backend**: FastAPI (Python)
-- **Database**: MongoDB (Atlas) via `MONGO_URI` / `MONGO_DB`
+### 🌐 Live Deployment
+- **Frontend**: [https://hrms-frontend-site.vercel.app/](https://hrms-frontend-site.vercel.app/)
+- **Backend API**: [https://hrms-backend-jade.vercel.app/](https://hrms-backend-jade.vercel.app/)
+- **API Documentation**: [https://hrms-backend-jade.vercel.app/docs](https://hrms-backend-jade.vercel.app/docs)
 
-## Architecture (MVC)
+---
 
-The project follows a strict **Model-View-Controller** pattern for the backend:
-- **Model**: `backend/app/schemas.py` defines data structures, types, and validation logic.
-- **View (Router)**: `backend/app/main.py` serves as the entry point, handling HTTP routing, exception mapping, and middleware.
-- **Controller (Service)**: `backend/app/crud.py` contains all the business logic, complex data transformations, and direct database queries via the Motor driver.
+HRMS Lite is a modern, lightweight, and efficient **Human Resource Management System** designed for small teams. It simplifies employee record management and streamlines daily attendance tracking through a clean, intuitive interface.
 
-## Folder Structure
+## 🚀 Key Features
+
+- **👥 Employee Management**: Effortlessly onboard new employees, view comprehensive lists, and manage records.
+- **📅 Attendance Tracking**: Mark and update daily attendance with support for historical record lookups.
+- **📊 Real-time Dashboard**: Get instant insights with daily attendance statistics and summaries.
+- **🎨 Modern UI/UX**: Responsive design built with React 19 and Tailwind CSS v4, featuring glassmorphism and smooth transitions.
+- **🏗️ Robust Architecture**: Backend powered by FastAPI following a strict MVC pattern for scalability and maintainability.
+- **☁️ Cloud Ready**: Fully optimized for deployment on Vercel with MongoDB Atlas integration.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React 19 + TypeScript + Vite + Tailwind CSS
+- **Backend**: FastAPI (Python 3.10+)
+- **Database**: MongoDB (Motor Async Driver)
+- **Deployment**: Vercel (Frontend & Backend)
+
+---
+
+## 📋 Prerequisites
+
+Before you start, ensure you have the following installed:
+- [Python 3.10+](https://www.python.org/downloads/)
+- [Node.js 18+](https://nodejs.org/)
+- [MongoDB](https://www.mongodb.com/try/download/community) (Local instance or [Atlas](https://www.mongodb.com/cloud/atlas) URI)
+- Git
+
+---
+
+## 💻 Local Setup & Installation
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/shivam-singh-negi/Human-Resource-Management-System.git
+cd Human-Resource-Management-System
+```
+
+### 2. Backend Setup (FastAPI)
+Navigate to the backend directory and set up your environment:
+
+```bash
+cd backend
+
+# Create Virtual Environment
+# Windows:
+python -m venv venv
+# Unix/macOS:
+python3 -m venv venv
+
+# Activate Virtual Environment
+# Windows:
+.\venv\Scripts\activate
+# Unix/macOS:
+source venv/bin/activate
+
+# Install Dependencies
+pip install -r requirements.txt
+
+# Configure Environment Variables
+copy .env.example .env  # Windows
+# cp .env.example .env  # Unix/macOS
+```
+
+> [!IMPORTANT]
+> Edit the `.env` file and provide your `MONGO_URI` and `MONGO_DB` name.
+
+**Start the Backend Server:**
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+- **API Health**: [http://localhost:8000/health](http://localhost:8000/health)
+- **Interactive Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+---
+
+### 3. Frontend Setup (React)
+Open a new terminal window:
+
+```bash
+cd frontend
+
+# Install Dependencies
+npm install
+
+# Configure Environment Variables
+copy .env.example .env.local  # Windows
+# cp .env.example .env.local  # Unix/macOS
+```
+
+**Start the Development Server:**
+```bash
+npm run dev
+```
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+---
+
+## 🏛️ Project Structure (MVC)
 
 ```text
 .
 ├── backend/
-│   ├── app/                # Main application package
-│   │   ├── crud.py         # Business logic (Controller)
-│   │   ├── main.py         # API Routing & Exception Handlers (View)
-│   │   ├── mongo.py        # DB connection factory
-│   │   └── schemas.py      # Pydantic models (Model)
-│   ├── tests/              # Unit and Integration tests
-│   │   └── test_api.py     # API endpoint test suite
-│   ├── Dockerfile          # Backend containerization
+│   ├── app/                # Main application (Controller/Model/View)
+│   │   ├── crud.py         # Controller: Business logic & DB queries
+│   │   ├── main.py         # View: API Routing & Exception Handlers
+│   │   ├── mongo.py        # Connection Factory
+│   │   └── schemas.py      # Model: Pydantic data validation
+│   ├── tests/              # Test suite (pytest)
 │   ├── requirements.txt    # Python dependencies
-│   └── .env                # Environment secrets (ignored by git)
+│   └── .env                # Secrets
 ├── frontend/
 │   ├── src/
-│   │   ├── components/     # Atomic UI components (Buttons, Cards, etc.)
-│   │   ├── pages/          # View-level page components
-│   │   └── lib/            # API client and utilities
-│   ├── Dockerfile          # Frontend containerization
+│   │   ├── components/     # UI Components
+│   │   ├── pages/          # Page Views (Dashboard, Attendance, Employees)
+│   │   └── lib/            # Utilities & API Client
 │   └── package.json        # Frontend dependencies
 └── README.md
 ```
 
-## Local Setup
+---
 
-### Backend (FastAPI)
-From the project root:
+## 🧪 Testing
+
+The backend includes a comprehensive automated test suite.
+
 ```bash
 cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-- API health: `GET /health`
-- Swagger Docs: `http://localhost:8000/docs`
-
-### Frontend (React)
-In a new terminal:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open `http://localhost:5173`.
-
-## API Documentation
-
-| Method | Endpoint | Description | Success | Errors |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/health` | Check service & DB status | 200 OK | - |
-| `GET` | `/employees` | List all employees (newest first) | 200 OK | - |
-| `POST` | `/employees` | Create new employee | 201 Created | 409 (Email/ID Duplicate), 422 (Validation) |
-| `DELETE` | `/employees/{id}` | Delete employee & their attendance record | 200 OK | 404 (Not Found) |
-| `POST` | `/attendance` | Mark/Update attendance for a specific date | 200 OK | 404 (Emp Not Found), 422 (Validation) |
-| `GET` | `/employees/{id}/attendance` | Get attendance history (optional date range) | 200 OK | 400 (Invalid range), 404 (Emp Not Found) |
-| `GET` | `/dashboard/summary` | Get today's attendance stats | 200 OK | - |
-
-## Testing Suite
-
-The project includes an automated test suite verifying core business flows. Run tests with:
-```bash
-cd backend
-source .venv/bin/activate
-export PYTHONPATH=$PYTHONPATH:.
+# Ensure venv is active
+set PYTHONPATH=.
 pytest
 ```
 
-**Coverage Includes:**
-1.  **Health Check**: Verifies API connectivity.
-2.  **Employee Lifecycle**: Tests Create -> List -> Mark Attendance -> View Record -> Delete flow.
-3.  **Validation Logic**: Verifies that invalid emails or missing fields return 422 errors.
-4.  **Duplicate Protection**: Verifies that 409 Conflict is returned for existing IDs/Emails.
-5.  **Integrity Checks**: Verifies that attendance cannot be marked for non-existent employees.
+---
 
-## Maintenance & Cleanup
+## 🌐 Deployment (Vercel)
 
-To remove local caches and temporary build files:
-```bash
-# Remove Python caches
-find . -type d -name "__pycache__" -exec rm -rf {} +
-find . -type d -name ".pytest_cache" -exec rm -rf {} +
+1. **Database**: Create a cluster on MongoDB Atlas and get your connection string.
+2. **Backend**: 
+   - Connect your repo to Vercel.
+   - Set Build Command to `pip install -r requirements.txt`.
+   - Add Environment Variables: `MONGO_URI`, `MONGO_DB`.
+3. **Frontend**:
+   - Set Framework Preset to `Vite`.
+   - Add Environment Variable: `VITE_API_BASE_URL` (pointing to your backend URL).
 
-# Remove Node caches
-rm -rf frontend/node_modules
-rm -rf frontend/dist
+---
 
-# Remove local venv
-rm -rf backend/.venv
-```
+## 📄 License
 
-## Deployment Notes (Vercel)
+Distributed under the MIT License. See `LICENSE` for more information.
 
-This project is optimized for deployment on **Vercel**.
+---
+Created with ❤️ by Shivam Singh Negi
 
-### Backend Deployment (Vercel)
-1. Import the `backend/` folder as a new project in Vercel.
-2. Vercel will auto-detect the Python runtime via `vercel.json`.
-3. Set the following **Environment Variables** in Vercel:
-   - `MONGO_URI`: Your MongoDB Atlas connection string.
-   - `MONGO_DB`: `hrms_lite_db`
-   - `CORS_ORIGINS`: `*` (or your frontend URL).
-
-### Frontend Deployment (Vercel)
-1. Import the `frontend/` folder as a new project in Vercel.
-2. Framework Preset: `Vite`.
-3. Set the following **Environment Variables** in Vercel:
-   - `VITE_API_BASE_URL`: The URL of your deployed backend.
-4. The `vercel.json` in the frontend ensures that the Single Page Application (SPA) routing works correctly.
